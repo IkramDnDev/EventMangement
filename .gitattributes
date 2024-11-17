@@ -1,0 +1,8 @@
+# Enforce LF for text files
+*.json text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+
+# Auto-detect for other file types
+* text=auto
