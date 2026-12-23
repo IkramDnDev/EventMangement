@@ -181,8 +181,19 @@ npx nodemon index.js      # or: node index.js
 ```
 
 The API listens on **http://localhost:5000** (override with the `PORT` environment variable).
-On startup it creates an administrator account if none exists; its credentials are defined by the
-`adminEmail` / `adminPassword` constants in `backend/index.js`. **Change them before deploying.**
+
+**Admin account.** On startup the backend creates an administrator if none exists, using credentials taken from
+environment variables. Without them, no admin account is created.
+
+```bash
+# Linux / macOS / Git Bash
+ADMIN_EMAIL=admin@student.1337.ma ADMIN_PASSWORD='ChangeMe123' npx nodemon index.js
+
+# Windows PowerShell
+$env:ADMIN_EMAIL='admin@student.1337.ma'; $env:ADMIN_PASSWORD='ChangeMe123'; npx nodemon index.js
+```
+
+`ADMIN_USERNAME` is optional (default: `admin`). Choose your own strong password and never commit it.
 
 ### 3. Frontend
 
@@ -212,8 +223,8 @@ This project was built as an internship exercise. Things worth improving before 
 - **Authentication and authorization:** replace the client-side session with token-based authentication
   (e.g. JWT or sessions) and check the role on the server from the token, not from a `user_id` sent by the client.
   Protect the `/users` routes.
-- **Configuration:** move the database credentials, API URL and seeded admin account into environment variables
-  (`.env`) instead of constants in the code.
+- **Configuration:** move the database credentials and the API URL into environment variables (`.env`)
+  instead of constants in the code. The admin account already comes from environment variables.
 - **Admin dashboard:** the statistics and charts currently display sample data; wire them to real endpoints
   (the service functions in `src/services/api.js` are already prepared for it).
 - **Validation:** enforce the 2 h/day and 4 h/week limits on the server as well, and check that an event's end is
